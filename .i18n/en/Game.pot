@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: Game v4.37.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16\n"
+"POT-Creation-Date: 2026-12-17\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
 "Language: en\n"
@@ -10,28 +10,682 @@ msgstr "Project-Id-Version: Game v4.37.0\n"
 "X-Poedit-Basepath: ../..\n"
 "X-Poedit-SearchPath-0: ."
 
-#: Game.lean:25
-msgid "A small template game."
+#. §0: `rfl`
+#. §1: `intro`
+#. §2: `exact`
+#: Game.lean:12
+msgid "# Cryptography Proof Quest\n"
+"\n"
+"Prove the structural ideas behind the **Foundations of Cryptography** lectures in real Lean 4.\n"
+"\n"
+"Select a world, select a level, and fill in the tactic proof. Every accepted proof\n"
+"is checked by the Lean kernel. Start with §0, §1, and §2 and work toward\n"
+"one-time-pad correctness, distinguishers, game hops, malleability, hashes, signatures,\n"
+"and zero-knowledge proof structure.\n"
+"\n"
+"The Boolean examples and abstract assumptions are **teaching models**, not formal\n"
+"proofs that real-world cryptographic constructions are secure."
+msgstr ""
+
+#. §0: `rfl`
+#: Game/Levels/Logic/L01_Reflexivity.lean:7
+msgid "**Reading:** lecture(s) 00, 02, in the accompanying merged PDF.\n"
+"\n"
+"A proof begins with a goal. Equality of an object with itself is definitional reflexivity.\n"
+"\n"
+"**Hint:** Try §0."
+msgstr ""
+
+#. §0: `∀`
+#. §1: `t`
+#. §2: `h`
+#: Game/Levels/Logic/L06_Universal_claims.lean:7
+msgid "**Reading:** lecture(s) 00, 02, in the accompanying merged PDF.\n"
+"\n"
+"A security statement commonly quantifies over all messages or all adversaries. Instantiate a §0 hypothesis.\n"
+"\n"
+"**Hint:** Supply §1 to §2."
+msgstr ""
+
+#. §0: `h : P`
+#. §1: `P`
+#. §2: `exact h`
+#: Game/Levels/Logic/L02_Use_a_hypothesis.lean:7
+msgid "**Reading:** lecture(s) 00, 02, in the accompanying merged PDF.\n"
+"\n"
+"The local context contains an assumption §0. To prove §1, supply exactly that proof.\n"
+"\n"
+"**Hint:** Try §2."
+msgstr ""
+
+#. §0: `Correct ∧ Secret`
+#. §1: `constructor`
+#: Game/Levels/Logic/L04_Conjunction_both_parts.lean:7
+msgid "**Reading:** lecture(s) 00, 02, in the accompanying merged PDF.\n"
+"\n"
+"The security requirement §0 needs a proof of each conjunct.\n"
+"\n"
+"**Hint:** Use §1, then the two assumptions."
+msgstr ""
+
+#. §0: `P ∨ Q`
+#. §1: `cases h with`
+#. §2: `inl`
+#. §3: `inr`
+#: Game/Levels/Logic/L05_An_OR_case_split.lean:7
+msgid "**Reading:** lecture(s) 00, 02, in the accompanying merged PDF.\n"
+"\n"
+"To prove something from §0, inspect both possibilities. This is how case analyses work in attacks.\n"
+"\n"
+"**Hint:** §1 branches into §2 and §3."
+msgstr ""
+
+#. §0: `P → Q`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `P`
+#: Game/Levels/Logic/L03_Implication_means_a_function.lean:7
+msgid "**Reading:** lecture(s) 00, 02, in the accompanying merged PDF.\n"
+"\n"
+"To prove §0, assume §1 and construct §2. Here §3 alone suffices.\n"
+"\n"
+"**Hint:** Introduce both hypotheses, then use the first one."
+msgstr ""
+
+#. §0: `¬ P`
+#. §1: `P`
+#. §2: `False`
+#. §3: `intro hp`
+#. §4: `hpq`
+#. §5: `hnq`
+#: Game/Levels/Logic/L07_Negation_as_contradiction.lean:7
+msgid "**Reading:** lecture(s) 00, 02, in the accompanying merged PDF.\n"
+"\n"
+"To prove §0, assume §1 and obtain §2. This pattern recurs in reductions.\n"
+"\n"
+"**Hint:** First §3; combine §4 with §5."
+msgstr ""
+
+#: Game/Levels/OTP/L05_Ciphertext_flip_changes_plaintext.lean:7
+msgid "**Reading:** lecture(s) 01, 02, in the accompanying merged PDF.\n"
+"\n"
+"Flipping an XOR ciphertext bit flips the recovered plaintext bit. This is malleability, not a CCA-secure property.\n"
+"\n"
+"**Hint:** Split on two Boolean values."
+msgstr ""
+
+#. §0: `message`
+#. §1: `key`
+#. §2: `true`
+#. §3: `false`
+#: Game/Levels/OTP/L01_Encrypt_and_decrypt.lean:7
+msgid "**Reading:** lecture(s) 01, 02, in the accompanying merged PDF.\n"
+"\n"
+"For XOR, applying the SAME pad twice cancels it. Prove correctness for all one-bit messages and pads.\n"
+"\n"
+"**Hint:** Split §0 and §1 into §2/§3."
+msgstr ""
+
+#: Game/Levels/OTP/L03_A_known_plaintext_reveals_the_pad.lean:7
+msgid "**Reading:** lecture(s) 01, 02, in the accompanying merged PDF.\n"
+"\n"
+"Given known plaintext and its ciphertext, XOR gives back the key used for that one-time pad.\n"
+"\n"
+"**Hint:** Prove by case analysis on both bits."
+msgstr ""
+
+#: Game/Levels/OTP/L02_Key_and_message_swap.lean:7
+msgid "**Reading:** lecture(s) 01, 02, in the accompanying merged PDF.\n"
+"\n"
+"One-bit XOR encryption is symmetric in its two arguments. This is an algebraic identity, not a secrecy statement.\n"
+"\n"
+"**Hint:** There are four possibilities."
+msgstr ""
+
+#: Game/Levels/OTP/L04_Two_time_pad_leakage.lean:7
+msgid "**Reading:** lecture(s) 01, 02, in the accompanying merged PDF.\n"
+"\n"
+"With the same key used twice, XOR of ciphertexts equals XOR of plaintexts.\n"
+"\n"
+"**Hint:** There are eight Boolean cases."
+msgstr ""
+
+#. §0: `h`
+#: Game/Levels/Games/L01_Same_experiment_same_observation.lean:7
+msgid "**Reading:** lecture(s) 02, 04, in the accompanying merged PDF.\n"
+"\n"
+"A distinguisher is a function of its transcript. If two transcripts are equal, any distinguisher gives the same answer.\n"
+"\n"
+"**Hint:** Rewrite the goal using §0."
+msgstr ""
+
+#. §0: `A ∪ B`
+#. §1: `A ω ∨ B ω`
+#: Game/Levels/Games/L04_A_union_is_an_OR.lean:7
+msgid "**Reading:** lecture(s) 02, 04, in the accompanying merged PDF.\n"
+"\n"
+"An event is often a set of outcomes. Membership in §0 is represented by §1.\n"
+"\n"
+"**Hint:** Use the left constructor of OR."
+msgstr ""
+
+#. §0: `Eq.trans h01 h12`
+#: Game/Levels/Games/L02_A_short_game_hop.lean:7
+msgid "**Reading:** lecture(s) 02, 04, in the accompanying merged PDF.\n"
+"\n"
+"Hybrid arguments relate game 0 to game 1, then game 1 to game 2. Equality is transitive.\n"
+"\n"
+"**Hint:** Try §0."
+msgstr ""
+
+#. §0: `good ω`
+#. §1: `good ω`
+#. §2: `good ω`
+#: Game/Levels/Games/L03_What_a_bad_event_excludes.lean:7
+msgid "**Reading:** lecture(s) 02, 04, in the accompanying merged PDF.\n"
+"\n"
+"Suppose real and ideal games agree whenever §0 occurs. If their outputs differ, §1 cannot have occurred.\n"
+"\n"
+"**Hint:** Assume §2 and derive the forbidden equality."
+msgstr ""
+
+#. §0: `Nat.le_trans h1 h2`
+#: Game/Levels/Games/L05_A_bound_survives_a_game_hop.lean:7
+msgid "**Reading:** lecture(s) 02, 04, in the accompanying merged PDF.\n"
+"\n"
+"When bounding a quantity by an intermediate quantity, use transitivity of ≤.\n"
+"\n"
+"**Hint:** Try §0."
+msgstr ""
+
+#. §0: `true`
+#. §1: `pad`
+#. §2: `true`
+#. §3: `false`
+#: Game/Levels/Sharing/L04_The_second_share_can_be_any_bit.lean:7
+msgid "**Reading:** lecture(s) 03, in the accompanying merged PDF.\n"
+"\n"
+"For any pad bit, there is some secret whose second share equals §0.\n"
+"\n"
+"**Hint:** Case-split on §1 and choose §2 or §3 accordingly."
+msgstr ""
+
+#. §0: `pad`
+#: Game/Levels/Sharing/L03_Share_alone_cannot_determine_a_unique_secret.lean:7
+msgid "**Reading:** lecture(s) 03, in the accompanying merged PDF.\n"
+"\n"
+"For the same first share §0, we can construct different second shares for the two possible secrets.\n"
+"\n"
+"**Hint:** Both first shares reduce to the pad."
+msgstr ""
+
+#: Game/Levels/Sharing/L01_The_first_share_is_the_pad.lean:7
+msgid "**Reading:** lecture(s) 03, in the accompanying merged PDF.\n"
+"\n"
+"In a 2-of-2 XOR split, the first share is the randomly chosen pad.\n"
+"\n"
+"**Hint:** This follows directly from the definition."
+msgstr ""
+
+#: Game/Levels/Sharing/L02_Reconstruction_from_both_shares.lean:7
+msgid "**Reading:** lecture(s) 03, in the accompanying merged PDF.\n"
+"\n"
+"XORing the two shares recovers the secret.\n"
+"\n"
+"**Hint:** Enumerate the two inputs."
+msgstr ""
+
+#. §0: `F`
+#. §1: `k`
+#. §2: `x`
+#: Game/Levels/Pseudorandom/L05_Fixing_the_key_gives_a_function.lean:7
+msgid "**Reading:** lecture(s) 04, 05, 06, in the accompanying merged PDF.\n"
+"\n"
+"Given a keyed function §0, fixing the key §1 produces the ordinary function of inputs §2.\n"
+"\n"
+"**Hint:** Both sides reduce to the same expression."
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L02_The_simple_distinguisher_always_accepts.lean:7
+msgid "**Reading:** lecture(s) 04, 05, 06, in the accompanying merged PDF.\n"
+"\n"
+"Our test checks whether the two bits are identical. It always accepts outputs of the repeated-bit generator.\n"
+"\n"
+"**Hint:** Check both seeds."
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L01_A_generator_is_a_function.lean:7
+msgid "**Reading:** lecture(s) 04, 05, 06, in the accompanying merged PDF.\n"
+"\n"
+"The example generator outputs two bits from one bit of seed; it just repeats the seed.\n"
+"\n"
+"**Hint:** Unfolding the definition suffices."
+msgstr ""
+
+#. §0: `(false, true)`
+#. §1: `false`
+#: Game/Levels/Pseudorandom/L03_But_a_mixed_pair_is_rejected.lean:7
+msgid "**Reading:** lecture(s) 04, 05, 06, in the accompanying merged PDF.\n"
+"\n"
+"The same test rejects the output §0, which is possible under a uniformly random 2-bit output.\n"
+"\n"
+"**Hint:** The expression computes to §1."
+msgstr ""
+
+#. §0: `funext`
+#. §1: `funext x`
+#. §2: `h`
+#: Game/Levels/Pseudorandom/L04_Different_functions_need_a_distinguishing_input.lean:7
+msgid "**Reading:** lecture(s) 04, 05, 06, in the accompanying merged PDF.\n"
+"\n"
+"Two Boolean functions are equal if they agree at every input; §0 proves this extensionality.\n"
+"\n"
+"**Hint:** Use §1, then apply §2."
+msgstr ""
+
+#. §0: `message XOR previous`
+#: Game/Levels/Encryption/L02_CBC_like_round_trip.lean:7
+msgid "**Reading:** lecture(s) 07, 08, 09, in the accompanying merged PDF.\n"
+"\n"
+"A one-bit chained block encrypts §0 then XORs a key. Prove that decryption inverts it.\n"
+"\n"
+"**Hint:** Eight Boolean cases suffice."
+msgstr ""
+
+#: Game/Levels/Encryption/L03_The_previous_ciphertext_matters.lean:7
+msgid "**Reading:** lecture(s) 07, 08, 09, in the accompanying merged PDF.\n"
+"\n"
+"For CBC-like decryption, use the same previous block/IV as encryption.\n"
+"\n"
+"**Hint:** Apply case analysis to the three inputs."
+msgstr ""
+
+#. §0: `correct`
+#. §1: `m`
+#. §2: `k`
+#: Game/Levels/Encryption/L05_An_oracle_exposes_information.lean:7
+msgid "**Reading:** lecture(s) 07, 08, 09, in the accompanying merged PDF.\n"
+"\n"
+"If an oracle returns the plaintext of any permitted ciphertext, applying it to an encrypted message recovers that message.\n"
+"\n"
+"**Hint:** Instantiate §0 with §1 and §2."
+msgstr ""
+
+#. §0: `false`
+#. §1: `true`
+#. §2: `decide`
+#: Game/Levels/Encryption/L01_Deterministic_schemes_can_leak_the_message.lean:7
+msgid "**Reading:** lecture(s) 07, 08, 09, in the accompanying merged PDF.\n"
+"\n"
+"Our deliberately insecure encryption is the identity function. Encrypting §0 and §1 yields distinct results.\n"
+"\n"
+"**Hint:** The proposition is decidable: try §2."
+msgstr ""
+
+#: Game/Levels/Encryption/L04_Tampering_is_visible_algebraically.lean:7
+msgid "**Reading:** lecture(s) 07, 08, 09, in the accompanying merged PDF.\n"
+"\n"
+"The one-bit OTP is malleable: flipping the message before encryption is the same as flipping the ciphertext after encryption.\n"
+"\n"
+"**Hint:** Try the four Boolean cases."
+msgstr ""
+
+#: Game/Levels/Authentication/L05_The_hash_is_not_injective.lean:7
+msgid "**Reading:** lecture(s) 10, 11, in the accompanying merged PDF.\n"
+"\n"
+"A collision disproves injectivity. Formalize that the hash cannot be injective.\n"
+"\n"
+"**Hint:** Assume injectivity, obtain equality of distinct pairs, then project their second components."
+msgstr ""
+
+#: Game/Levels/Authentication/L02_A_flipped_tag_fails.lean:7
+msgid "**Reading:** lecture(s) 10, 11, in the accompanying merged PDF.\n"
+"\n"
+"Keeping the message fixed while flipping the tag invalidates it.\n"
+"\n"
+"**Hint:** Check every key/message pair."
+msgstr ""
+
+#: Game/Levels/Authentication/L03_Simultaneously_flipping_both_passes.lean:7
+msgid "**Reading:** lecture(s) 10, 11, in the accompanying merged PDF.\n"
+"\n"
+"Our toy MAC is vulnerable: flipping the message AND the tag preserves acceptance.\n"
+"\n"
+"**Hint:** Check each Boolean assignment."
+msgstr ""
+
+#: Game/Levels/Authentication/L01_A_valid_MAC_verifies.lean:7
+msgid "**Reading:** lecture(s) 10, 11, in the accompanying merged PDF.\n"
+"\n"
+"Our toy tag is key XOR message. Verify recomputes this tag.\n"
+"\n"
+"**Hint:** Split on the two bits."
+msgstr ""
+
+#: Game/Levels/Authentication/L04_A_collision_in_a_lossy_hash.lean:7
+msgid "**Reading:** lecture(s) 10, 11, in the accompanying merged PDF.\n"
+"\n"
+"Two distinct two-bit inputs share the first bit; our toy hash discards the second bit.\n"
+"\n"
+"**Hint:** The hash returns its input pair’s first component."
+msgstr ""
+
+#. §0: `(g^a)^b = g^(a*b)`
+#. §1: `power`
+#. §2: `hpow`
+#: Game/Levels/PublicKey/L02_The_DH_shared_secret_equation.lean:7
+msgid "**Reading:** lecture(s) 12, 13, 14, in the accompanying merged PDF.\n"
+"\n"
+"Assume the defining exponentiation law §0 for an abstract §1. Derive that Alice and Bob agree.\n"
+"\n"
+"**Hint:** Rewrite both sides using §2, then commute the exponents."
+msgstr ""
+
+#. §0: `sign sk m`
+#: Game/Levels/PublicKey/L06_A_signature_exists_for_a_legitimate_message.lean:7
+msgid "**Reading:** lecture(s) 12, 13, 14, in the accompanying merged PDF.\n"
+"\n"
+"Construct an existential witness: the signature made with the secret key.\n"
+"\n"
+"**Hint:** Supply the witness §0."
+msgstr ""
+
+#. §0: `Nat.mul_comm`
+#: Game/Levels/PublicKey/L01_Exponent_order_begins_with_commutativity.lean:7
+msgid "**Reading:** lecture(s) 12, 13, 14, in the accompanying merged PDF.\n"
+"\n"
+"Diffie-Hellman symmetry uses the fact that multiplying private exponents commutes.\n"
+"\n"
+"**Hint:** Use §0."
+msgstr ""
+
+#: Game/Levels/PublicKey/L04_Public_key_encryption_correctness.lean:7
+msgid "**Reading:** lecture(s) 12, 13, 14, in the accompanying merged PDF.\n"
+"\n"
+"Encryption under the pk key must decrypt under its matching private key to the original message.\n"
+"\n"
+"**Hint:** Instantiate the hypothesis with the message."
+msgstr ""
+
+#. §0: `true`
+#: Game/Levels/PublicKey/L05_A_signature_verifies.lean:7
+msgid "**Reading:** lecture(s) 12, 13, 14, in the accompanying merged PDF.\n"
+"\n"
+"For a correctly generated signature, the public verifier should return §0.\n"
+"\n"
+"**Hint:** Apply the universal correctness hypothesis."
+msgstr ""
+
+#. §0: `hcorrect`
+#. §1: `key`
+#: Game/Levels/PublicKey/L03_Encapsulation_decapsulation_correctness.lean:7
+msgid "**Reading:** lecture(s) 12, 13, 14, in the accompanying merged PDF.\n"
+"\n"
+"Given correctness of a key encapsulation mechanism for all keys, instantiate it for one key.\n"
+"\n"
+"**Hint:** Apply §0 to §1."
+msgstr ""
+
+#: Game/Levels/Beyond/L01_Exhibiting_a_witness.lean:7
+msgid "**Reading:** lecture(s) 15, 16, 17, in the accompanying merged PDF.\n"
+"\n"
+"A proof of existence is a pair: a witness and evidence that it satisfies a predicate.\n"
+"\n"
+"**Hint:** Construct an existential pair."
+msgstr ""
+
+#. §0: `sound`
+#. §1: `w`
+#. §2: `proof`
+#: Game/Levels/Beyond/L05_The_proof_capstone.lean:7
+msgid "**Reading:** lecture(s) 15, 16, 17, in the accompanying merged PDF.\n"
+"\n"
+"Combine correct reconstruction with a claim about a verified property, using function application.\n"
+"\n"
+"**Hint:** Apply §0 to §1 and §2."
+msgstr ""
+
+#. §0: `h`
+#: Game/Levels/Beyond/L02_Transcript_equality_fools_every_test.lean:7
+msgid "**Reading:** lecture(s) 15, 16, 17, in the accompanying merged PDF.\n"
+"\n"
+"If a simulated transcript equals a real transcript, every Boolean distinguisher produces the same output.\n"
+"\n"
+"**Hint:** Rewrite with §0."
+msgstr ""
+
+#: Game/Levels/Beyond/L04_LWE_like_expression_regroup_the_noise.lean:7
+msgid "**Reading:** lecture(s) 15, 16, 17, in the accompanying merged PDF.\n"
+"\n"
+"This deliberately simplified natural-number expression illustrates keeping the linear term and the error term straight.\n"
+"\n"
+"**Hint:** Use commutativity of addition."
+msgstr ""
+
+#: Game/Levels/Beyond/L03_MPC_XOR_sharing_is_associative.lean:7
+msgid "**Reading:** lecture(s) 15, 16, 17, in the accompanying merged PDF.\n"
+"\n"
+"Three parties holding XOR shares can reconstruct regardless of which pair is combined first.\n"
+"\n"
+"**Hint:** Eight Boolean cases cover the identity."
+msgstr ""
+
+#: Game/Levels/Sharing.lean:5
+msgid "A 2-of-2 XOR split is the simplest threshold secret-sharing example. Its reconstruction equation is an exact Boolean identity.\n"
+"\n"
+"**Lecture references:** 03."
+msgstr ""
+
+#: Game/Levels/Games/L05_A_bound_survives_a_game_hop.lean:5
+msgid "A bound survives a game hop"
+msgstr ""
+
+#: Game/Levels/Authentication/L05_The_hash_is_not_injective.lean:15
+msgid "A collision disproves injectivity. Formalize that the hash cannot be injective."
+msgstr ""
+
+#: Game/Levels/Authentication/L04_A_collision_in_a_lossy_hash.lean:5
+msgid "A collision in a lossy hash"
+msgstr ""
+
+#: Game/Levels/Authentication/L04_A_collision_in_a_lossy_hash.lean:19
+msgid "A collision is a pair of different inputs with the same hash."
+msgstr ""
+
+#: Game/Levels/OTP/L01_Encrypt_and_decrypt.lean:22
+msgid "A complete correctness proof: all four Boolean cases are covered."
+msgstr ""
+
+#: Game/Levels/Games/L01_Same_experiment_same_observation.lean:15
+msgid "A distinguisher is a function of its transcript. If two transcripts are equal, any distinguisher gives the same answer."
+msgstr ""
+
+#: Game/Levels/Authentication/L02_A_flipped_tag_fails.lean:5
+msgid "A flipped tag fails"
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L01_A_generator_is_a_function.lean:5
+msgid "A generator is a function"
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L04_Different_functions_need_a_distinguishing_input.lean:22
+msgid "A keyed PRF is a family of functions; functions are compared pointwise."
+msgstr ""
+
+#: Game/Levels/OTP/L03_A_known_plaintext_reveals_the_pad.lean:5
+msgid "A known plaintext reveals the pad"
+msgstr ""
+
+#. §0: `message XOR previous`
+#: Game/Levels/Encryption/L02_CBC_like_round_trip.lean:15
+msgid "A one-bit chained block encrypts §0 then XORs a key. Prove that decryption inverts it."
+msgstr ""
+
+#: Game/Levels/Logic/L01_Reflexivity.lean:15
+msgid "A proof begins with a goal. Equality of an object with itself is definitional reflexivity."
+msgstr ""
+
+#: Game/Levels/Beyond/L01_Exhibiting_a_witness.lean:15
+msgid "A proof of existence is a pair: a witness and evidence that it satisfies a predicate."
+msgstr ""
+
+#. §0: `¬P`
+#. §1: `P`
+#: Game/Levels/Logic/L07_Negation_as_contradiction.lean:20
+msgid "A proof of §0 is a function sending any alleged proof of §1 to a contradiction."
+msgstr ""
+
+#: Game/Levels/Authentication/L02_A_flipped_tag_fails.lean:20
+msgid "A scheme may reject a basic tamper and still be insecure against structured forgeries."
+msgstr ""
+
+#. §0: `∀`
+#: Game/Levels/Logic/L06_Universal_claims.lean:15
+msgid "A security statement commonly quantifies over all messages or all adversaries. Instantiate a §0 hypothesis."
+msgstr ""
+
+#: Game/Levels/Games/L02_A_short_game_hop.lean:5
+msgid "A short game hop"
+msgstr ""
+
+#: Game/Levels/PublicKey/L06_A_signature_exists_for_a_legitimate_message.lean:5
+msgid "A signature exists for a legitimate message"
+msgstr ""
+
+#: Game/Levels/PublicKey/L05_A_signature_verifies.lean:5
+msgid "A signature verifies"
+msgstr ""
+
+#: Game/Levels/Pseudorandom.lean:5
+msgid "A toy generator that repeats its only seed bit is *not* pseudorandom. Use a distinguishing test, then prove a pointwise fact about functions.\n"
+"\n"
+"**Lecture references:** 04, 05, 06."
+msgstr ""
+
+#: Game/Levels/Games/L04_A_union_is_an_OR.lean:5
+msgid "A union is an OR"
+msgstr ""
+
+#: Game/Levels/Logic/L06_Universal_claims.lean:19
+msgid "A universal hypothesis is a function taking any value of the specified type."
+msgstr ""
+
+#: Game/Levels/Authentication/L01_A_valid_MAC_verifies.lean:5
+msgid "A valid MAC verifies"
+msgstr ""
+
+#: Game/Levels/Beyond/L02_Transcript_equality_fools_every_test.lean:21
+msgid "Actual zero knowledge generally asks for indistinguishable distributions, not identical transcript values."
+msgstr ""
+
+#. §0: `Game/Core.lean`
+#. §1: `README.md`
+#: Game.lean:28
+msgid "Adapted as an independent educational exercise companion to the 2026 Foundations of Cryptography lecture slides by Sabine Oechsner.\n"
+"\n"
+"Built for the **Lean Game Server / GameSkeleton** framework. Cryptographic toy models are in §0.\n"
+"\n"
+"Source and installation instructions are in §1. This project is not affiliated with the university or the Lean Game Server maintainers."
 msgstr ""
 
 #: Game/Doc/Definitions.lean:6
 msgid "Addition"
 msgstr ""
 
+#: Game/Levels/Logic/L05_An_OR_case_split.lean:5
+msgid "An OR case split"
+msgstr ""
+
 #: Game/Doc/Definitions.lean:3
 msgid "An equality"
 msgstr ""
 
-#: Game/Levels/HelloWorld.lean:9
-msgid "An optional world conclusion"
+#. §0: `A ∪ B`
+#. §1: `A ω ∨ B ω`
+#: Game/Levels/Games/L04_A_union_is_an_OR.lean:15
+msgid "An event is often a set of outcomes. Membership in §0 is represented by §1."
+msgstr ""
+
+#: Game/Levels/PublicKey/L06_A_signature_exists_for_a_legitimate_message.lean:20
+msgid "An existence proof produces a concrete witness; security would require a very different statement."
+msgstr ""
+
+#: Game/Levels/Authentication/L03_Simultaneously_flipping_both_passes.lean:21
+msgid "An existential forgery attack is easier than proving a scheme secure."
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L02_The_simple_distinguisher_always_accepts.lean:20
+msgid "An explicit, reliable distinguishing rule is the basis of an insecurity argument."
+msgstr ""
+
+#: Game/Levels/Encryption/L05_An_oracle_exposes_information.lean:5
+msgid "An oracle exposes information"
+msgstr ""
+
+#: Game/Levels/Beyond.lean:5
+msgid "Apply proof techniques to the structure of Sigma protocols, zero-knowledge transcript reasoning, LWE-inspired arithmetic, and multi-party XOR shares.\n"
+"\n"
+"**Lecture references:** 15, 16, 17."
+msgstr ""
+
+#. §0: `(g^a)^b = g^(a*b)`
+#. §1: `power`
+#: Game/Levels/PublicKey/L02_The_DH_shared_secret_equation.lean:15
+msgid "Assume the defining exponentiation law §0 for an abstract §1. Derive that Alice and Bob agree."
 msgstr ""
 
 #: Game/Doc/Tactics.lean:15
 msgid "Assume the premise of an induction."
 msgstr ""
 
+#: Game/Levels/Logic/L05_An_OR_case_split.lean:23
+msgid "Both branches must establish the same conclusion."
+msgstr ""
+
+#: Game/Levels/Sharing/L02_Reconstruction_from_both_shares.lean:20
+msgid "Both shares together suffice to reconstruct the secret."
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L03_But_a_mixed_pair_is_rejected.lean:5
+msgid "But a mixed pair is rejected"
+msgstr ""
+
+#: Game/Levels/Encryption/L02_CBC_like_round_trip.lean:5
+msgid "CBC-like round-trip"
+msgstr ""
+
+#: Game/Levels/Encryption/L05_An_oracle_exposes_information.lean:21
+msgid "CCA security restricts decryption queries and compares games; this claim only illustrates a correctness oracle."
+msgstr ""
+
+#: Game/Levels/Encryption.lean:4
+msgid "CPA, block modes and CCA"
+msgstr ""
+
 #: Game/Doc/Tactics.lean:9
 msgid "Can be proven by an existing result."
+msgstr ""
+
+#: Game/Levels/Encryption/L03_The_previous_ciphertext_matters.lean:20
+msgid "Changing the chaining value changes the recovered block."
+msgstr ""
+
+#: Game/Levels/Encryption.lean:5
+msgid "Chosen-plaintext and chosen-ciphertext security are stronger notions than correctness. Work with counterexample schemes and reversible CBC-like Boolean rounds.\n"
+"\n"
+"**Lecture references:** 07, 08, 09."
+msgstr ""
+
+#: Game/Levels/OTP/L05_Ciphertext_flip_changes_plaintext.lean:5
+msgid "Ciphertext flip changes plaintext"
+msgstr ""
+
+#: Game/Levels/Beyond/L05_The_proof_capstone.lean:15
+msgid "Combine correct reconstruction with a claim about a verified property, using function application."
+msgstr ""
+
+#: Game/Levels/OTP/L02_Key_and_message_swap.lean:20
+msgid "Commutativity matters in rearranging encryption equations."
 msgstr ""
 
 #. §0: `ℕ`
@@ -39,122 +693,552 @@ msgstr ""
 msgid "Commutativity on §0"
 msgstr ""
 
-#: Game/Levels/HelloWorld/L02_HypothesisNames.lean:15
-#: Game/Levels/HelloWorld/L03_NonProp.lean:20
-msgid "Done!"
+#: Game/Levels/Logic/L04_Conjunction_both_parts.lean:5
+msgid "Conjunction, both parts"
 msgstr ""
 
-#: Game.lean:3
-msgid "Game Skeleton"
+#: Game/Levels/PublicKey/L06_A_signature_exists_for_a_legitimate_message.lean:15
+msgid "Construct an existential witness: the signature made with the secret key."
 msgstr ""
 
-#: Game/Levels/HelloWorld/L01_HelloWorld.lean:6
-msgid "Hello Level"
+#: Game/Levels/Encryption/L04_Tampering_is_visible_algebraically.lean:21
+msgid "Correct encryption/decryption alone does not provide ciphertext integrity."
 msgstr ""
 
-#: Game/Levels/HelloWorld.lean:6
-msgid "Hello World"
+#: Game/Levels/OTP/L05_Ciphertext_flip_changes_plaintext.lean:21
+msgid "Correctness does not imply resistance to ciphertext tampering."
 msgstr ""
 
-#: Game.lean:14
-msgid "Here you can put additional information about the game. It is accessible\n"
-"from the starting through the drop-down menu.\n"
-"\n"
-"For example: Game version, Credits, Link to Github and Zulip, etc.\n"
-"\n"
-"Use **markdown**."
+#: Game.lean:11
+msgid "Cryptography Proof Quest"
 msgstr ""
 
-#: Game/Levels/HelloWorld/L01_HelloWorld.lean:23
-msgid "Hidden Hint 1"
+#: Game/Levels/Encryption/L01_Deterministic_schemes_can_leak_the_message.lean:5
+msgid "Deterministic schemes can leak the message"
 msgstr ""
 
-#: Game/Levels/HelloWorld/L01_HelloWorld.lean:24
-msgid "Hidden Hint 2"
+#: Game/Levels/Pseudorandom/L04_Different_functions_need_a_distinguishing_input.lean:5
+msgid "Different functions need a distinguishing input"
+msgstr ""
+
+#: Game/Levels/PublicKey/L01_Exponent_order_begins_with_commutativity.lean:15
+msgid "Diffie-Hellman symmetry uses the fact that multiplying private exponents commutes."
+msgstr ""
+
+#: Game/Levels/PublicKey.lean:4
+msgid "Diffie-Hellman, encryption and signatures"
+msgstr ""
+
+#: Game/Levels/PublicKey/L03_Encapsulation_decapsulation_correctness.lean:5
+msgid "Encapsulation-decapsulation correctness"
+msgstr ""
+
+#: Game/Levels/OTP/L01_Encrypt_and_decrypt.lean:5
+msgid "Encrypt and decrypt"
+msgstr ""
+
+#: Game/Levels/PublicKey/L04_Public_key_encryption_correctness.lean:15
+msgid "Encryption under the pk key must decrypt under its matching private key to the original message."
+msgstr ""
+
+#: Game/Levels/Beyond/L01_Exhibiting_a_witness.lean:5
+msgid "Exhibiting a witness"
+msgstr ""
+
+#: Game/Levels/PublicKey/L05_A_signature_verifies.lean:23
+msgid "Existential unforgeability is stronger than valid-signature correctness."
+msgstr ""
+
+#: Game/Levels/PublicKey/L01_Exponent_order_begins_with_commutativity.lean:5
+msgid "Exponent order begins with commutativity"
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L05_Fixing_the_key_gives_a_function.lean:5
+msgid "Fixing the key gives a function"
+msgstr ""
+
+#: Game/Levels/OTP/L05_Ciphertext_flip_changes_plaintext.lean:15
+msgid "Flipping an XOR ciphertext bit flips the recovered plaintext bit. This is malleability, not a CCA-secure property."
+msgstr ""
+
+#: Game/Levels/Encryption/L03_The_previous_ciphertext_matters.lean:15
+msgid "For CBC-like decryption, use the same previous block/IV as encryption."
+msgstr ""
+
+#: Game/Levels/OTP/L01_Encrypt_and_decrypt.lean:15
+msgid "For XOR, applying the SAME pad twice cancels it. Prove correctness for all one-bit messages and pads."
+msgstr ""
+
+#. §0: `true`
+#: Game/Levels/PublicKey/L05_A_signature_verifies.lean:15
+msgid "For a correctly generated signature, the public verifier should return §0."
+msgstr ""
+
+#. §0: `true`
+#: Game/Levels/Sharing/L04_The_second_share_can_be_any_bit.lean:15
+msgid "For any pad bit, there is some secret whose second share equals §0."
+msgstr ""
+
+#. §0: `pad`
+#: Game/Levels/Sharing/L03_Share_alone_cannot_determine_a_unique_secret.lean:15
+msgid "For the same first share §0, we can construct different second shares for the two possible secrets."
+msgstr ""
+
+#: Game.lean:38
+msgid "From logical games and one-time pads to PRGs, CCA, hash collisions, Diffie-Hellman and zero knowledge. Learn to prove miniature versions of cryptographic properties."
+msgstr ""
+
+#: Game/Levels/Games.lean:4
+msgid "Games, distinguishers and bad events"
+msgstr ""
+
+#. §0: `F`
+#. §1: `k`
+#. §2: `x`
+#: Game/Levels/Pseudorandom/L05_Fixing_the_key_gives_a_function.lean:15
+msgid "Given a keyed function §0, fixing the key §1 produces the ordinary function of inputs §2."
+msgstr ""
+
+#: Game/Levels/PublicKey/L03_Encapsulation_decapsulation_correctness.lean:15
+msgid "Given correctness of a key encapsulation mechanism for all keys, instantiate it for one key."
+msgstr ""
+
+#: Game/Levels/OTP/L03_A_known_plaintext_reveals_the_pad.lean:15
+msgid "Given known plaintext and its ciphertext, XOR gives back the key used for that one-time pad."
+msgstr ""
+
+#: Game/Levels/Beyond/L03_MPC_XOR_sharing_is_associative.lean:20
+msgid "Grouping the XOR operations does not change the result."
+msgstr ""
+
+#: Game/Levels/Games/L02_A_short_game_hop.lean:15
+msgid "Hybrid arguments relate game 0 to game 1, then game 1 to game 2. Equality is transitive."
+msgstr ""
+
+#: Game/Levels/Beyond/L02_Transcript_equality_fools_every_test.lean:15
+msgid "If a simulated transcript equals a real transcript, every Boolean distinguisher produces the same output."
+msgstr ""
+
+#: Game/Levels/Encryption/L05_An_oracle_exposes_information.lean:15
+msgid "If an oracle returns the plaintext of any permitted ciphertext, applying it to an encrypted message recovers that message."
+msgstr ""
+
+#: Game/Levels/Logic/L03_Implication_means_a_function.lean:5
+msgid "Implication means a function"
+msgstr ""
+
+#: Game/Levels/Sharing/L01_The_first_share_is_the_pad.lean:15
+msgid "In a 2-of-2 XOR split, the first share is the randomly chosen pad."
+msgstr ""
+
+#: Game/Levels/Beyond/L05_The_proof_capstone.lean:20
+msgid "In a full cryptographic security proof the hard work is establishing soundness, not merely invoking it."
+msgstr ""
+
+#: Game/Levels/PublicKey/L01_Exponent_order_begins_with_commutativity.lean:21
+msgid "In real DH the underlying operation takes place in a group, not plain natural-number multiplication."
 msgstr ""
 
 #: Game/Doc/Tactics.lean:12
 msgid "Introduce an auxilary result."
 msgstr ""
 
-#. §0: `«{h}»`
-#: Game/Levels/HelloWorld/L01_HelloWorld.lean:19
-msgid "Maybe you should use §0 now."
+#: Game/Levels/PublicKey/L03_Encapsulation_decapsulation_correctness.lean:21
+msgid "KEM correctness and KEM IND-CCA security are distinct properties."
 msgstr ""
 
-#: Game/Levels/HelloWorld/L03_NonProp.lean:6
-msgid "Non-Prop-Valued"
+#: Game/Levels/Authentication/L02_A_flipped_tag_fails.lean:15
+msgid "Keeping the message fixed while flipping the tag invalidates it."
+msgstr ""
+
+#: Game/Levels/OTP/L02_Key_and_message_swap.lean:5
+msgid "Key and message swap"
+msgstr ""
+
+#: Game/Levels/Beyond/L04_LWE_like_expression_regroup_the_noise.lean:5
+msgid "LWE-like expression: regroup the noise"
+msgstr ""
+
+#: Game/Levels/Logic.lean:5
+msgid "Learn the proof-state interface. Every tactic changes a goal, just as a cryptographic proof reduces a claim to simpler claims.\n"
+"\n"
+"**Lecture references:** 00, 02."
+msgstr ""
+
+#: Game/Levels/Authentication.lean:4
+msgid "MACs, collision resistance and hashing"
+msgstr ""
+
+#: Game/Levels/Beyond/L03_MPC_XOR_sharing_is_associative.lean:5
+msgid "MPC XOR sharing is associative"
+msgstr ""
+
+#: Game/Levels/Logic/L07_Negation_as_contradiction.lean:5
+msgid "Negation as contradiction"
+msgstr ""
+
+#. §0: `rfl`
+#: Game/Levels/Logic/L01_Reflexivity.lean:21
+msgid "One goal, no mystery: §0 closes a reflexive equality."
+msgstr ""
+
+#: Game/Levels/OTP/L02_Key_and_message_swap.lean:15
+msgid "One-bit XOR encryption is symmetric in its two arguments. This is an algebraic identity, not a secrecy statement."
+msgstr ""
+
+#: Game/Levels/OTP.lean:4
+msgid "One-time pads and key reuse"
+msgstr ""
+
+#. §0: `false`
+#. §1: `true`
+#: Game/Levels/Encryption/L01_Deterministic_schemes_can_leak_the_message.lean:15
+msgid "Our deliberately insecure encryption is the identity function. Encrypting §0 and §1 yields distinct results."
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L02_The_simple_distinguisher_always_accepts.lean:15
+msgid "Our test checks whether the two bits are identical. It always accepts outputs of the repeated-bit generator."
+msgstr ""
+
+#: Game/Levels/Authentication/L03_Simultaneously_flipping_both_passes.lean:15
+msgid "Our toy MAC is vulnerable: flipping the message AND the tag preserves acceptance."
+msgstr ""
+
+#: Game/Levels/Authentication/L01_A_valid_MAC_verifies.lean:15
+msgid "Our toy tag is key XOR message. Verify recomputes this tag."
+msgstr ""
+
+#: Game/Levels/Pseudorandom.lean:4
+msgid "PRGs, PRFs and distinguishers"
+msgstr ""
+
+#: Game/Levels/Logic.lean:4
+msgid "Proof tools and security statements"
 msgstr ""
 
 #: Game/Doc/Theorems.lean:6
 msgid "Proven in level 1"
 msgstr ""
 
+#: Game/Levels/PublicKey/L04_Public_key_encryption_correctness.lean:5
+msgid "Public-key encryption correctness"
+msgstr ""
+
+#: Game/Levels/PublicKey.lean:5
+msgid "Read abstract laws as assumptions. The group-theoretic Diffie-Hellman calculation is modeled using the exponent law, while encryption and signature levels stress correctness.\n"
+"\n"
+"**Lecture references:** 12, 13, 14."
+msgstr ""
+
+#: Game/Levels/Beyond/L04_LWE_like_expression_regroup_the_noise.lean:22
+msgid "Real Learning With Errors security involves arithmetic modulo a modulus and a distribution of error; this level is only algebra."
+msgstr ""
+
+#: Game/Levels/Sharing/L02_Reconstruction_from_both_shares.lean:5
+msgid "Reconstruction from both shares"
+msgstr ""
+
+#: Game/Levels/Logic/L01_Reflexivity.lean:5
+msgid "Reflexivity"
+msgstr ""
+
+#: Game/Levels/OTP/L03_A_known_plaintext_reveals_the_pad.lean:20
+msgid "Reusing that key for other messages would compromise their confidentiality."
+msgstr ""
+
+#: Game/Levels/Games/L01_Same_experiment_same_observation.lean:5
+msgid "Same experiment, same observation"
+msgstr ""
+
+#: Game/Levels/Games.lean:5
+msgid "Security games are experiments with outputs. We first prove structural claims about events and distinguishers, before discussing numerical advantages.\n"
+"\n"
+"**Lecture references:** 02, 04."
+msgstr ""
+
+#: Game/Levels/Authentication.lean:5
+msgid "Separate correctness of verification from unforgeability. Our illustrative XOR tag and lossy hash are deliberately insecure counterexamples.\n"
+"\n"
+"**Lecture references:** 10, 11."
+msgstr ""
+
+#: Game/Levels/Sharing/L03_Share_alone_cannot_determine_a_unique_secret.lean:5
+msgid "Share alone cannot determine a unique secret"
+msgstr ""
+
+#: Game/Levels/Authentication/L03_Simultaneously_flipping_both_passes.lean:5
+msgid "Simultaneously flipping both passes!"
+msgstr ""
+
+#. §0: `good ω`
+#. §1: `good ω`
+#: Game/Levels/Games/L03_What_a_bad_event_excludes.lean:15
+msgid "Suppose real and ideal games agree whenever §0 occurs. If their outputs differ, §1 cannot have occurred."
+msgstr ""
+
+#: Game/Levels/Encryption/L04_Tampering_is_visible_algebraically.lean:5
+msgid "Tampering is visible algebraically"
+msgstr ""
+
+#: Game/Levels/PublicKey/L02_The_DH_shared_secret_equation.lean:5
+msgid "The DH shared-secret equation"
+msgstr ""
+
+#. §0: `false`
+#. §1: `true`
+#: Game/Levels/Authentication/L05_The_hash_is_not_injective.lean:26
+msgid "The contradiction is between §0 and §1."
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L01_A_generator_is_a_function.lean:15
+msgid "The example generator outputs two bits from one bit of seed; it just repeats the seed."
+msgstr ""
+
+#: Game/Levels/Sharing/L01_The_first_share_is_the_pad.lean:5
+msgid "The first share is the pad"
+msgstr ""
+
+#: Game/Levels/Authentication/L05_The_hash_is_not_injective.lean:5
+msgid "The hash is not injective"
+msgstr ""
+
+#. §0: `h : P`
+#. §1: `P`
+#: Game/Levels/Logic/L02_Use_a_hypothesis.lean:15
+msgid "The local context contains an assumption §0. To prove §1, supply exactly that proof."
+msgstr ""
+
+#: Game/Levels/OTP.lean:5
+msgid "The one-bit OTP is a tiny model in which correctness can be checked exhaustively. Explore what changes when a key is reused.\n"
+"\n"
+"**Lecture references:** 01, 02."
+msgstr ""
+
+#: Game/Levels/Encryption/L04_Tampering_is_visible_algebraically.lean:15
+msgid "The one-bit OTP is malleable: flipping the message before encryption is the same as flipping the ciphertext after encryption."
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L01_A_generator_is_a_function.lean:21
+msgid "The output space has four bit pairs, but this generator outputs only two of them."
+msgstr ""
+
+#: Game/Levels/Encryption/L03_The_previous_ciphertext_matters.lean:5
+msgid "The previous ciphertext matters"
+msgstr ""
+
+#: Game/Levels/Beyond/L05_The_proof_capstone.lean:5
+msgid "The proof capstone"
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L05_Fixing_the_key_gives_a_function.lean:20
+msgid "The random function comparison in the slides concerns this input-output interface."
+msgstr ""
+
+#. §0: `(false, true)`
+#: Game/Levels/Pseudorandom/L03_But_a_mixed_pair_is_rejected.lean:15
+msgid "The same test rejects the output §0, which is possible under a uniformly random 2-bit output."
+msgstr ""
+
+#: Game/Levels/Sharing/L04_The_second_share_can_be_any_bit.lean:5
+msgid "The second share can be any bit"
+msgstr ""
+
+#. §0: `Correct ∧ Secret`
+#: Game/Levels/Logic/L04_Conjunction_both_parts.lean:15
+msgid "The security requirement §0 needs a proof of each conjunct."
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L02_The_simple_distinguisher_always_accepts.lean:5
+msgid "The simple distinguisher always accepts"
+msgstr ""
+
+#. §0: `(pad, secret XOR pad)`
+#: Game/Levels/Sharing/L01_The_first_share_is_the_pad.lean:22
+msgid "The split is a pair §0."
+msgstr ""
+
 #: Game/Doc/Tactics.lean:3
 msgid "The way to proof reflexivity."
 msgstr ""
 
-#: Game.lean:9
-msgid "This conclusion is shown on the game overview once all worlds are completed."
+#. §0: `constructor`
+#. §1: `P ∧ Q`
+#. §2: `P`
+#. §3: `Q`
+#: Game/Doc/Tactics.lean:21
+msgid "The §0 tactic applies a constructor of the\n"
+"type appearing in the current goal.\n"
+"\n"
+"For a conjunction §1, it creates two subgoals:\n"
+"one for §2 and another for §3."
 msgstr ""
 
-#: Game/Levels/HelloWorld.lean:11
-msgid "This introduction is shown before one enters level 1 of the hello world. Use markdown."
+#: Game/Levels/Games/L05_A_bound_survives_a_game_hop.lean:23
+msgid "These are illustrative whole-number bounds, not definitions of probability or advantage."
 msgstr ""
 
-#: Game/Levels/HelloWorld/L02_HypothesisNames.lean:8
-#: Game/Levels/HelloWorld/L03_NonProp.lean:8
-msgid "This is a test level."
+#: Game/Levels/Encryption/L01_Deterministic_schemes_can_leak_the_message.lean:23
+msgid "This *toy* scheme is trivially distinguishable. The lecture explains why deterministic encryption cannot satisfy standard CPA security."
 msgstr ""
 
-#: Game.lean:4
-msgid "This is the introduction text of the game."
+#: Game/Levels/PublicKey/L02_The_DH_shared_secret_equation.lean:21
+msgid "This captures the algebra behind DH agreement, but assumes a power law and proves no DDH security."
 msgstr ""
 
-#: Game/Levels/HelloWorld/L01_HelloWorld.lean:27
-msgid "This last message appears if the level is solved."
+#: Game/Levels/Beyond/L01_Exhibiting_a_witness.lean:20
+msgid "This captures the witness/statement distinction used in proofs of knowledge."
 msgstr ""
 
-#. §0: $\\textbf{LaTeX}$
-#: Game/Levels/HelloWorld/L01_HelloWorld.lean:8
-msgid "This text is shown as first message when the level is played.\n"
-"You can insert hints in the proof below. They will appear in this side panel\n"
-"depending on the proof a user provides. There can be §0"
+#: Game/Levels/Encryption/L02_CBC_like_round_trip.lean:20
+msgid "This checks correctness of the toy chaining equation, NOT security of real CBC."
+msgstr ""
+
+#: Game/Levels/Beyond/L04_LWE_like_expression_regroup_the_noise.lean:15
+msgid "This deliberately simplified natural-number expression illustrates keeping the linear term and the error term straight."
+msgstr ""
+
+#: Game/Levels/Games/L01_Same_experiment_same_observation.lean:21
+msgid "This establishes equality for the SAME transcript, not merely computational indistinguishability."
+msgstr ""
+
+#: Game/Levels/Sharing/L04_The_second_share_can_be_any_bit.lean:22
+msgid "This finite existence property supports the intuition of a single share not fixing the secret."
+msgstr ""
+
+#: Game/Levels/Pseudorandom/L03_But_a_mixed_pair_is_rejected.lean:19
+msgid "This gives a concrete test that behaves differently on generator and uniform outputs."
+msgstr ""
+
+#: Game/Levels/Sharing/L03_Share_alone_cannot_determine_a_unique_secret.lean:20
+msgid "This illustrates why a single share is ambiguous in the random-pad model."
+msgstr ""
+
+#: Game/Levels/OTP/L04_Two_time_pad_leakage.lean:21
+msgid "This is the key-reuse failure behind the two-time pad."
+msgstr ""
+
+#: Game/Levels/Games/L03_What_a_bad_event_excludes.lean:23
+msgid "This is the logical core of the bad-event reasoning in the security proofs."
+msgstr ""
+
+#: Game/Levels/PublicKey/L04_Public_key_encryption_correctness.lean:22
+msgid "This models correctness, not one-time or many-time confidentiality."
+msgstr ""
+
+#: Game/Levels/Beyond/L03_MPC_XOR_sharing_is_associative.lean:15
+msgid "Three parties holding XOR shares can reconstruct regardless of which pair is combined first."
+msgstr ""
+
+#: Game/Levels/Sharing.lean:4
+msgid "Threshold secret sharing"
 msgstr ""
 
 #: Game/Doc/Tactics.lean:6
 msgid "To change the goal using equalities."
 msgstr ""
 
+#. §0: `P ∨ Q`
+#: Game/Levels/Logic/L05_An_OR_case_split.lean:15
+msgid "To prove something from §0, inspect both possibilities. This is how case analyses work in attacks."
+msgstr ""
+
+#. §0: `P → Q`
+#. §1: `P`
+#. §2: `Q`
+#. §3: `P`
+#: Game/Levels/Logic/L03_Implication_means_a_function.lean:15
+msgid "To prove §0, assume §1 and construct §2. Here §3 alone suffices."
+msgstr ""
+
+#. §0: `¬ P`
+#. §1: `P`
+#. §2: `False`
+#: Game/Levels/Logic/L07_Negation_as_contradiction.lean:15
+msgid "To prove §0, assume §1 and obtain §2. This pattern recurs in reductions."
+msgstr ""
+
+#: Game/Levels/Beyond/L02_Transcript_equality_fools_every_test.lean:5
+msgid "Transcript equality fools every test"
+msgstr ""
+
+#. §0: `funext`
+#: Game/Levels/Pseudorandom/L04_Different_functions_need_a_distinguishing_input.lean:15
+msgid "Two Boolean functions are equal if they agree at every input; §0 proves this extensionality."
+msgstr ""
+
+#: Game/Levels/Authentication/L04_A_collision_in_a_lossy_hash.lean:15
+msgid "Two distinct two-bit inputs share the first bit; our toy hash discards the second bit."
+msgstr ""
+
+#: Game/Levels/Games/L02_A_short_game_hop.lean:21
+msgid "Two exact equivalences can be chained. Real hybrid arguments usually bound distinguishing advantages instead."
+msgstr ""
+
+#: Game/Levels/OTP/L04_Two_time_pad_leakage.lean:5
+msgid "Two-time pad leakage"
+msgstr ""
+
+#: Game/Levels/Games/L04_A_union_is_an_OR.lean:19
+msgid "Union-bound reasoning starts with the logical union. A numerical probability bound is a separate theorem."
+msgstr ""
+
+#: Game/Levels/Logic/L06_Universal_claims.lean:5
+msgid "Universal claims"
+msgstr ""
+
+#: Game/Levels/Logic/L02_Use_a_hypothesis.lean:5
+msgid "Use a hypothesis"
+msgstr ""
+
 #: Game/Doc/Tactics.lean:18
 msgid "Use an existing result."
 msgstr ""
 
-#. §0: `«{h}»`
-#. §1: `«{g}»`
-#: Game/Levels/HelloWorld/L01_HelloWorld.lean:15
-msgid "You can either start using §0 or §1."
+#: Game/Levels/Authentication/L01_A_valid_MAC_verifies.lean:22
+msgid "Verification correctness alone does not establish MAC security."
 msgstr ""
 
-#. §0: `lean`
+#: Game/Levels/Games/L03_What_a_bad_event_excludes.lean:5
+msgid "What a bad event excludes"
+msgstr ""
+
+#: Game/Levels/Games/L05_A_bound_survives_a_game_hop.lean:15
+msgid "When bounding a quantity by an intermediate quantity, use transitivity of ≤."
+msgstr ""
+
+#: Game/Levels/OTP/L04_Two_time_pad_leakage.lean:15
+msgid "With the same key used twice, XOR of ciphertexts equals XOR of plaintexts."
+msgstr ""
+
+#: Game.lean:37
+msgid "Write real Lean 4 proofs for cryptography"
+msgstr ""
+
+#: Game/Levels/Sharing/L02_Reconstruction_from_both_shares.lean:15
+msgid "XORing the two shares recovers the secret."
+msgstr ""
+
 #: Game.lean:26
-msgid "You should use this game as a template for your own game and add your own levels. §0"
+msgid "You completed all proof worlds. Review the matching lecture slides and practice exam for full cryptographic security definitions."
 msgstr ""
 
-#. §0: `«{g}»`
-#: Game/Levels/HelloWorld/L01_HelloWorld.lean:22
-#: Game/Levels/HelloWorld/L02_HypothesisNames.lean:12
-msgid "You should use §0 now."
+#: Game/Levels/Beyond.lean:4
+msgid "Zero knowledge, PQC and MPC"
 msgstr ""
 
-#: Game/Levels/HelloWorld/L03_NonProp.lean:15
-msgid "intro first!"
+#. §0: `h : P`
+#. §1: `h`
+#. §2: `P`
+#: Game/Levels/Logic/L02_Use_a_hypothesis.lean:21
+msgid "§0 means §1 is already a proof of §2."
 msgstr ""
 
-#: Game/Levels/HelloWorld/L03_NonProp.lean:10
-msgid "level 3"
+#. §0: `intro`
+#: Game/Levels/Logic/L03_Implication_means_a_function.lean:23
+msgid "§0 moves an implication premise into your local context."
 msgstr ""
 
-#: Game/Levels/HelloWorld/L03_NonProp.lean:17
-msgid "now apply!"
+#. §0: `constructor`
+#: Game/Levels/Logic/L04_Conjunction_both_parts.lean:23
+msgid "§0 splits an AND goal into two independent subgoals."
 msgstr ""

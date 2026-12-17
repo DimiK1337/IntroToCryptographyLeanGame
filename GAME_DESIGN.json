@@ -1,0 +1,450 @@
+[
+  {
+    "code": "Logic",
+    "title": "Proof tools and security statements",
+    "chapters": "00, 02",
+    "overview": "Learn the proof-state interface. Every tactic changes a goal, just as a cryptographic proof reduces a claim to simpler claims.",
+    "levels": [
+      {
+        "title": "Reflexivity",
+        "lesson": "A proof begins with a goal. Equality of an object with itself is definitional reflexivity.",
+        "goal": "Statement (x : Nat) : x = x := by",
+        "unlock": "rfl",
+        "conclusion": "One goal, no mystery: `rfl` closes a reflexive equality.",
+        "clue": "Try `rfl`."
+      },
+      {
+        "title": "Use a hypothesis",
+        "lesson": "The local context contains an assumption `h : P`. To prove `P`, supply exactly that proof.",
+        "goal": "Statement (P : Prop) (h : P) : P := by",
+        "unlock": "exact",
+        "conclusion": "`h : P` means `h` is already a proof of `P`.",
+        "clue": "Try `exact h`."
+      },
+      {
+        "title": "Implication means a function",
+        "lesson": "To prove `P → Q`, assume `P` and construct `Q`. Here `P` alone suffices.",
+        "goal": "Statement (P Q : Prop) : P → Q → P := by",
+        "unlock": "intro",
+        "conclusion": "`intro` moves an implication premise into your local context.",
+        "clue": "Introduce both hypotheses, then use the first one."
+      },
+      {
+        "title": "Conjunction, both parts",
+        "lesson": "The security requirement `Correct ∧ Secret` needs a proof of each conjunct.",
+        "goal": "Statement (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by",
+        "unlock": "constructor",
+        "conclusion": "`constructor` splits an AND goal into two independent subgoals.",
+        "clue": "Use `constructor`, then the two assumptions."
+      },
+      {
+        "title": "An OR case split",
+        "lesson": "To prove something from `P ∨ Q`, inspect both possibilities. This is how case analyses work in attacks.",
+        "goal": "Statement (P Q R : Prop) (h : P ∨ Q) (hp : P → R) (hq : Q → R) : R := by",
+        "unlock": "cases",
+        "conclusion": "Both branches must establish the same conclusion.",
+        "clue": "`cases h with` branches into `inl` and `inr`."
+      },
+      {
+        "title": "Universal claims",
+        "lesson": "A security statement commonly quantifies over all messages or all adversaries. Instantiate a `∀` hypothesis.",
+        "goal": "Statement (T : Type) (P : T → Prop) (h : ∀ x, P x) (t : T) : P t := by",
+        "unlock": "",
+        "conclusion": "A universal hypothesis is a function taking any value of the specified type.",
+        "clue": "Supply `t` to `h`."
+      },
+      {
+        "title": "Negation as contradiction",
+        "lesson": "To prove `¬ P`, assume `P` and obtain `False`. This pattern recurs in reductions.",
+        "goal": "Statement (P Q : Prop) (hpq : P → Q) (hnq : ¬ Q) : ¬ P := by",
+        "unlock": "",
+        "conclusion": "A proof of `¬P` is a function sending any alleged proof of `P` to a contradiction.",
+        "clue": "First `intro hp`; combine `hpq` with `hnq`."
+      }
+    ]
+  },
+  {
+    "code": "Games",
+    "title": "Games, distinguishers and bad events",
+    "chapters": "02, 04",
+    "overview": "Security games are experiments with outputs. We first prove structural claims about events and distinguishers, before discussing numerical advantages.",
+    "levels": [
+      {
+        "title": "Same experiment, same observation",
+        "lesson": "A distinguisher is a function of its transcript. If two transcripts are equal, any distinguisher gives the same answer.",
+        "goal": "Statement (T : Type) (real ideal : T) (D : T → Bool) (h : real = ideal) : D real = D ideal := by",
+        "unlock": "rw",
+        "conclusion": "This establishes equality for the SAME transcript, not merely computational indistinguishability.",
+        "clue": "Rewrite the goal using `h`."
+      },
+      {
+        "title": "A short game hop",
+        "lesson": "Hybrid arguments relate game 0 to game 1, then game 1 to game 2. Equality is transitive.",
+        "goal": "Statement (T : Type) (g0 g1 g2 : T) (h01 : g0 = g1) (h12 : g1 = g2) : g0 = g2 := by",
+        "unlock": "",
+        "conclusion": "Two exact equivalences can be chained. Real hybrid arguments usually bound distinguishing advantages instead.",
+        "clue": "Try `Eq.trans h01 h12`."
+      },
+      {
+        "title": "What a bad event excludes",
+        "lesson": "Suppose real and ideal games agree whenever `good ω` occurs. If their outputs differ, `good ω` cannot have occurred.",
+        "goal": "Statement (Ω : Type) (real ideal : Ω → Bool)\n  (good : Ω → Prop)\n  (agree : ∀ ω, good ω → real ω = ideal ω)\n  (ω : Ω) (different : real ω ≠ ideal ω) : ¬ good ω := by",
+        "unlock": "",
+        "conclusion": "This is the logical core of the bad-event reasoning in the security proofs.",
+        "clue": "Assume `good ω` and derive the forbidden equality."
+      },
+      {
+        "title": "A union is an OR",
+        "lesson": "An event is often a set of outcomes. Membership in `A ∪ B` is represented by `A ω ∨ B ω`.",
+        "goal": "Statement (Ω : Type) (A B : Ω → Prop) (ω : Ω) (ha : A ω) : A ω ∨ B ω := by",
+        "unlock": "",
+        "conclusion": "Union-bound reasoning starts with the logical union. A numerical probability bound is a separate theorem.",
+        "clue": "Use the left constructor of OR."
+      },
+      {
+        "title": "A bound survives a game hop",
+        "lesson": "When bounding a quantity by an intermediate quantity, use transitivity of ≤.",
+        "goal": "Statement (pReal pHybrid pIdeal : Nat)\n  (h1 : pReal ≤ pHybrid)\n  (h2 : pHybrid ≤ pIdeal) : pReal ≤ pIdeal := by",
+        "unlock": "",
+        "conclusion": "These are illustrative whole-number bounds, not definitions of probability or advantage.",
+        "clue": "Try `Nat.le_trans h1 h2`."
+      }
+    ]
+  },
+  {
+    "code": "OTP",
+    "title": "One-time pads and key reuse",
+    "chapters": "01, 02",
+    "overview": "The one-bit OTP is a tiny model in which correctness can be checked exhaustively. Explore what changes when a key is reused.",
+    "levels": [
+      {
+        "title": "Encrypt and decrypt",
+        "lesson": "For XOR, applying the SAME pad twice cancels it. Prove correctness for all one-bit messages and pads.",
+        "goal": "Statement (message key : Bool) :\n  Crypto.otpDecrypt (Crypto.otpEncrypt message key) key = message := by",
+        "unlock": "",
+        "conclusion": "A complete correctness proof: all four Boolean cases are covered.",
+        "clue": "Split `message` and `key` into `true`/`false`."
+      },
+      {
+        "title": "Key and message swap",
+        "lesson": "One-bit XOR encryption is symmetric in its two arguments. This is an algebraic identity, not a secrecy statement.",
+        "goal": "Statement (message key : Bool) :\n  Crypto.otpEncrypt message key = Crypto.otpEncrypt key message := by",
+        "unlock": "",
+        "conclusion": "Commutativity matters in rearranging encryption equations.",
+        "clue": "There are four possibilities."
+      },
+      {
+        "title": "A known plaintext reveals the pad",
+        "lesson": "Given known plaintext and its ciphertext, XOR gives back the key used for that one-time pad.",
+        "goal": "Statement (message key : Bool) :\n  Bool.xor (Crypto.otpEncrypt message key) message = key := by",
+        "unlock": "",
+        "conclusion": "Reusing that key for other messages would compromise their confidentiality.",
+        "clue": "Prove by case analysis on both bits."
+      },
+      {
+        "title": "Two-time pad leakage",
+        "lesson": "With the same key used twice, XOR of ciphertexts equals XOR of plaintexts.",
+        "goal": "Statement (m1 m2 key : Bool) :\n  Bool.xor (Crypto.otpEncrypt m1 key) (Crypto.otpEncrypt m2 key) =\n  Bool.xor m1 m2 := by",
+        "unlock": "",
+        "conclusion": "This is the key-reuse failure behind the two-time pad.",
+        "clue": "There are eight Boolean cases."
+      },
+      {
+        "title": "Ciphertext flip changes plaintext",
+        "lesson": "Flipping an XOR ciphertext bit flips the recovered plaintext bit. This is malleability, not a CCA-secure property.",
+        "goal": "Statement (message key : Bool) :\n  Crypto.otpDecrypt (Crypto.flip (Crypto.otpEncrypt message key)) key =\n  Crypto.flip message := by",
+        "unlock": "",
+        "conclusion": "Correctness does not imply resistance to ciphertext tampering.",
+        "clue": "Split on two Boolean values."
+      }
+    ]
+  },
+  {
+    "code": "Sharing",
+    "title": "Threshold secret sharing",
+    "chapters": "03",
+    "overview": "A 2-of-2 XOR split is the simplest threshold secret-sharing example. Its reconstruction equation is an exact Boolean identity.",
+    "levels": [
+      {
+        "title": "The first share is the pad",
+        "lesson": "In a 2-of-2 XOR split, the first share is the randomly chosen pad.",
+        "goal": "Statement (secret pad : Bool) :\n  (Crypto.splitSecret secret pad).1 = pad := by",
+        "unlock": "",
+        "conclusion": "The split is a pair `(pad, secret XOR pad)`.",
+        "clue": "This follows directly from the definition."
+      },
+      {
+        "title": "Reconstruction from both shares",
+        "lesson": "XORing the two shares recovers the secret.",
+        "goal": "Statement (secret pad : Bool) :\n  Crypto.reconstruct (Crypto.splitSecret secret pad) = secret := by",
+        "unlock": "",
+        "conclusion": "Both shares together suffice to reconstruct the secret.",
+        "clue": "Enumerate the two inputs."
+      },
+      {
+        "title": "Share alone cannot determine a unique secret",
+        "lesson": "For the same first share `pad`, we can construct different second shares for the two possible secrets.",
+        "goal": "Statement (pad : Bool) :\n  (Crypto.splitSecret false pad).1 = (Crypto.splitSecret true pad).1 := by",
+        "unlock": "",
+        "conclusion": "This illustrates why a single share is ambiguous in the random-pad model.",
+        "clue": "Both first shares reduce to the pad."
+      },
+      {
+        "title": "The second share can be any bit",
+        "lesson": "For any pad bit, there is some secret whose second share equals `true`.",
+        "goal": "Statement (pad : Bool) :\n  ∃ secret : Bool, (Crypto.splitSecret secret pad).2 = true := by",
+        "unlock": "",
+        "conclusion": "This finite existence property supports the intuition of a single share not fixing the secret.",
+        "clue": "Case-split on `pad` and choose `true` or `false` accordingly."
+      }
+    ]
+  },
+  {
+    "code": "Pseudorandom",
+    "title": "PRGs, PRFs and distinguishers",
+    "chapters": "04, 05, 06",
+    "overview": "A toy generator that repeats its only seed bit is *not* pseudorandom. Use a distinguishing test, then prove a pointwise fact about functions.",
+    "levels": [
+      {
+        "title": "A generator is a function",
+        "lesson": "The example generator outputs two bits from one bit of seed; it just repeats the seed.",
+        "goal": "Statement (seed : Bool) : Crypto.repeatedPRG seed = (seed, seed) := by",
+        "unlock": "",
+        "conclusion": "The output space has four bit pairs, but this generator outputs only two of them.",
+        "clue": "Unfolding the definition suffices."
+      },
+      {
+        "title": "The simple distinguisher always accepts",
+        "lesson": "Our test checks whether the two bits are identical. It always accepts outputs of the repeated-bit generator.",
+        "goal": "Statement (seed : Bool) :\n  Crypto.repeatDistinguisher (Crypto.repeatedPRG seed) = true := by",
+        "unlock": "",
+        "conclusion": "An explicit, reliable distinguishing rule is the basis of an insecurity argument.",
+        "clue": "Check both seeds."
+      },
+      {
+        "title": "But a mixed pair is rejected",
+        "lesson": "The same test rejects the output `(false, true)`, which is possible under a uniformly random 2-bit output.",
+        "goal": "Statement : Crypto.repeatDistinguisher (false, true) = false := by",
+        "unlock": "",
+        "conclusion": "This gives a concrete test that behaves differently on generator and uniform outputs.",
+        "clue": "The expression computes to `false`."
+      },
+      {
+        "title": "Different functions need a distinguishing input",
+        "lesson": "Two Boolean functions are equal if they agree at every input; `funext` proves this extensionality.",
+        "goal": "Statement (f g : Bool → Bool) (h : ∀ x, f x = g x) : f = g := by",
+        "unlock": "funext",
+        "conclusion": "A keyed PRF is a family of functions; functions are compared pointwise.",
+        "clue": "Use `funext x`, then apply `h`."
+      },
+      {
+        "title": "Fixing the key gives a function",
+        "lesson": "Given a keyed function `F`, fixing the key `k` produces the ordinary function of inputs `x`.",
+        "goal": "Statement (F : Bool → Bool → Bool) (key input : Bool) :\n  F key input = (fun x => F key x) input := by",
+        "unlock": "",
+        "conclusion": "The random function comparison in the slides concerns this input-output interface.",
+        "clue": "Both sides reduce to the same expression."
+      }
+    ]
+  },
+  {
+    "code": "Encryption",
+    "title": "CPA, block modes and CCA",
+    "chapters": "07, 08, 09",
+    "overview": "Chosen-plaintext and chosen-ciphertext security are stronger notions than correctness. Work with counterexample schemes and reversible CBC-like Boolean rounds.",
+    "levels": [
+      {
+        "title": "Deterministic schemes can leak the message",
+        "lesson": "Our deliberately insecure encryption is the identity function. Encrypting `false` and `true` yields distinct results.",
+        "goal": "Statement : Crypto.deterministicEncrypt false ≠ Crypto.deterministicEncrypt true := by",
+        "unlock": "decide",
+        "conclusion": "This *toy* scheme is trivially distinguishable. The lecture explains why deterministic encryption cannot satisfy standard CPA security.",
+        "clue": "The proposition is decidable: try `decide`."
+      },
+      {
+        "title": "CBC-like round-trip",
+        "lesson": "A one-bit chained block encrypts `message XOR previous` then XORs a key. Prove that decryption inverts it.",
+        "goal": "Statement (message previous key : Bool) :\n  Crypto.chainDecrypt (Crypto.chainEncrypt message previous key) previous key = message := by",
+        "unlock": "",
+        "conclusion": "This checks correctness of the toy chaining equation, NOT security of real CBC.",
+        "clue": "Eight Boolean cases suffice."
+      },
+      {
+        "title": "The previous ciphertext matters",
+        "lesson": "For CBC-like decryption, use the same previous block/IV as encryption.",
+        "goal": "Statement (message prev key : Bool) :\n  Crypto.chainDecrypt (Crypto.chainEncrypt message prev key) prev key = message := by",
+        "unlock": "",
+        "conclusion": "Changing the chaining value changes the recovered block.",
+        "clue": "Apply case analysis to the three inputs."
+      },
+      {
+        "title": "Tampering is visible algebraically",
+        "lesson": "The one-bit OTP is malleable: flipping the message before encryption is the same as flipping the ciphertext after encryption.",
+        "goal": "Statement (message key : Bool) :\n  Crypto.otpEncrypt (Crypto.flip message) key =\n  Crypto.flip (Crypto.otpEncrypt message key) := by",
+        "unlock": "",
+        "conclusion": "Correct encryption/decryption alone does not provide ciphertext integrity.",
+        "clue": "Try the four Boolean cases."
+      },
+      {
+        "title": "An oracle exposes information",
+        "lesson": "If an oracle returns the plaintext of any permitted ciphertext, applying it to an encrypted message recovers that message.",
+        "goal": "Statement (M C K : Type) (encrypt : M → K → C) (decrypt : C → K → M)\n  (correct : ∀ m k, decrypt (encrypt m k) k = m) (m : M) (k : K) :\n  decrypt (encrypt m k) k = m := by",
+        "unlock": "",
+        "conclusion": "CCA security restricts decryption queries and compares games; this claim only illustrates a correctness oracle.",
+        "clue": "Instantiate `correct` with `m` and `k`."
+      }
+    ]
+  },
+  {
+    "code": "Authentication",
+    "title": "MACs, collision resistance and hashing",
+    "chapters": "10, 11",
+    "overview": "Separate correctness of verification from unforgeability. Our illustrative XOR tag and lossy hash are deliberately insecure counterexamples.",
+    "levels": [
+      {
+        "title": "A valid MAC verifies",
+        "lesson": "Our toy tag is key XOR message. Verify recomputes this tag.",
+        "goal": "Statement (key message : Bool) :\n  Crypto.toyVerify key message (Crypto.toyTag key message) = true := by",
+        "unlock": "",
+        "conclusion": "Verification correctness alone does not establish MAC security.",
+        "clue": "Split on the two bits."
+      },
+      {
+        "title": "A flipped tag fails",
+        "lesson": "Keeping the message fixed while flipping the tag invalidates it.",
+        "goal": "Statement (key message : Bool) :\n  Crypto.toyVerify key message (Crypto.flip (Crypto.toyTag key message)) = false := by",
+        "unlock": "",
+        "conclusion": "A scheme may reject a basic tamper and still be insecure against structured forgeries.",
+        "clue": "Check every key/message pair."
+      },
+      {
+        "title": "Simultaneously flipping both passes!",
+        "lesson": "Our toy MAC is vulnerable: flipping the message AND the tag preserves acceptance.",
+        "goal": "Statement (key message : Bool) :\n  Crypto.toyVerify key (Crypto.flip message)\n    (Crypto.flip (Crypto.toyTag key message)) = true := by",
+        "unlock": "",
+        "conclusion": "An existential forgery attack is easier than proving a scheme secure.",
+        "clue": "Check each Boolean assignment."
+      },
+      {
+        "title": "A collision in a lossy hash",
+        "lesson": "Two distinct two-bit inputs share the first bit; our toy hash discards the second bit.",
+        "goal": "Statement : Crypto.lossyHash (false, false) = Crypto.lossyHash (false, true) := by",
+        "unlock": "",
+        "conclusion": "A collision is a pair of different inputs with the same hash.",
+        "clue": "The hash returns its input pair’s first component."
+      },
+      {
+        "title": "The hash is not injective",
+        "lesson": "A collision disproves injectivity. Formalize that the hash cannot be injective.",
+        "goal": "Statement : ¬ Function.Injective Crypto.lossyHash := by",
+        "unlock": "have apply",
+        "conclusion": "The contradiction is between `false` and `true`.",
+        "clue": "Assume injectivity, obtain equality of distinct pairs, then project their second components."
+      }
+    ]
+  },
+  {
+    "code": "PublicKey",
+    "title": "Diffie-Hellman, encryption and signatures",
+    "chapters": "12, 13, 14",
+    "overview": "Read abstract laws as assumptions. The group-theoretic Diffie-Hellman calculation is modeled using the exponent law, while encryption and signature levels stress correctness.",
+    "levels": [
+      {
+        "title": "Exponent order begins with commutativity",
+        "lesson": "Diffie-Hellman symmetry uses the fact that multiplying private exponents commutes.",
+        "goal": "Statement (alice bob : Nat) : alice * bob = bob * alice := by",
+        "unlock": "",
+        "conclusion": "In real DH the underlying operation takes place in a group, not plain natural-number multiplication.",
+        "clue": "Use `Nat.mul_comm`."
+      },
+      {
+        "title": "The DH shared-secret equation",
+        "lesson": "Assume the defining exponentiation law `(g^a)^b = g^(a*b)` for an abstract `power`. Derive that Alice and Bob agree.",
+        "goal": "Statement (power : Nat → Nat → Nat) (g alice bob : Nat)\n  (hpow : ∀ x y, power (power g x) y = power g (x * y)) :\n  power (power g alice) bob = power (power g bob) alice := by",
+        "unlock": "",
+        "conclusion": "This captures the algebra behind DH agreement, but assumes a power law and proves no DDH security.",
+        "clue": "Rewrite both sides using `hpow`, then commute the exponents."
+      },
+      {
+        "title": "Encapsulation-decapsulation correctness",
+        "lesson": "Given correctness of a key encapsulation mechanism for all keys, instantiate it for one key.",
+        "goal": "Statement (K C : Type) (encaps : K → C) (decaps : C → K)\n  (hcorrect : ∀ k, decaps (encaps k) = k) (key : K) :\n  decaps (encaps key) = key := by",
+        "unlock": "",
+        "conclusion": "KEM correctness and KEM IND-CCA security are distinct properties.",
+        "clue": "Apply `hcorrect` to `key`."
+      },
+      {
+        "title": "Public-key encryption correctness",
+        "lesson": "Encryption under the public key must decrypt under its matching private key to the original message.",
+        "goal": "Statement (M PK SK C : Type) (enc : PK → M → C) (dec : SK → C → M)\n  (public : PK) (secret : SK) (message : M)\n  (hcorrect : ∀ m, dec secret (enc public m) = m) :\n  dec secret (enc public message) = message := by",
+        "unlock": "",
+        "conclusion": "This models correctness, not one-time or many-time confidentiality.",
+        "clue": "Instantiate the hypothesis with the message."
+      },
+      {
+        "title": "A signature verifies",
+        "lesson": "For a correctly generated signature, the public verifier should return `true`.",
+        "goal": "Statement (M SK PK S : Type)\n  (sign : SK → M → S) (verify : PK → M → S → Bool)\n  (sk : SK) (pk : PK) (message : M)\n  (hcorrect : ∀ m, verify pk m (sign sk m) = true) :\n  verify pk message (sign sk message) = true := by",
+        "unlock": "",
+        "conclusion": "Existential unforgeability is stronger than valid-signature correctness.",
+        "clue": "Apply the universal correctness hypothesis."
+      },
+      {
+        "title": "A signature exists for a legitimate message",
+        "lesson": "Construct an existential witness: the signature made with the secret key.",
+        "goal": "Statement (M SK S : Type) (sign : SK → M → S)\n  (sk : SK) (m : M) : ∃ sig : S, sig = sign sk m := by",
+        "unlock": "",
+        "conclusion": "An existence proof produces a concrete witness; security would require a very different statement.",
+        "clue": "Supply the witness `sign sk m`."
+      }
+    ]
+  },
+  {
+    "code": "Beyond",
+    "title": "Zero knowledge, PQC and MPC",
+    "chapters": "15, 16, 17",
+    "overview": "Apply proof techniques to the structure of Sigma protocols, zero-knowledge transcript reasoning, LWE-inspired arithmetic, and multi-party XOR shares.",
+    "levels": [
+      {
+        "title": "Exhibiting a witness",
+        "lesson": "A proof of existence is a pair: a witness and evidence that it satisfies a predicate.",
+        "goal": "Statement (W : Type) (Valid : W → Prop) (w : W) (hw : Valid w) :\n  ∃ candidate : W, Valid candidate := by",
+        "unlock": "",
+        "conclusion": "This captures the witness/statement distinction used in proofs of knowledge.",
+        "clue": "Construct an existential pair."
+      },
+      {
+        "title": "Transcript equality fools every test",
+        "lesson": "If a simulated transcript equals a real transcript, every Boolean distinguisher produces the same output.",
+        "goal": "Statement (Transcript : Type) (real simulated : Transcript)\n  (h : real = simulated) (D : Transcript → Bool) :\n  D real = D simulated := by",
+        "unlock": "",
+        "conclusion": "Actual zero knowledge generally asks for indistinguishable distributions, not identical transcript values.",
+        "clue": "Rewrite with `h`."
+      },
+      {
+        "title": "MPC XOR sharing is associative",
+        "lesson": "Three parties holding XOR shares can reconstruct regardless of which pair is combined first.",
+        "goal": "Statement (a b c : Bool) :\n  Bool.xor (Bool.xor a b) c = Bool.xor a (Bool.xor b c) := by",
+        "unlock": "",
+        "conclusion": "Grouping the XOR operations does not change the result.",
+        "clue": "Eight Boolean cases cover the identity."
+      },
+      {
+        "title": "LWE-like expression: regroup the noise",
+        "lesson": "This deliberately simplified natural-number expression illustrates keeping the linear term and the error term straight.",
+        "goal": "Statement (a secret error : Nat) :\n  (a * secret) + error = error + (a * secret) := by",
+        "unlock": "",
+        "conclusion": "Real Learning With Errors security involves arithmetic modulo a modulus and a distribution of error; this level is only algebra.",
+        "clue": "Use commutativity of addition."
+      },
+      {
+        "title": "The proof capstone",
+        "lesson": "Combine correct reconstruction with a claim about a verified property, using function application.",
+        "goal": "Statement (W : Type) (accepted : W → Prop) (sound : ∀ w, accepted w → True)\n  (w : W) (proof : accepted w) : True := by",
+        "unlock": "",
+        "conclusion": "In a full cryptographic security proof the hard work is establishing soundness, not merely invoking it.",
+        "clue": "Apply `sound` to `w` and `proof`."
+      }
+    ]
+  }
+]

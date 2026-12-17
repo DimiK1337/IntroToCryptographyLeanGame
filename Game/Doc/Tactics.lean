@@ -17,3 +17,12 @@ TacticDoc intro
 
 /-- Use an existing result. -/
 TacticDoc apply
+
+/--
+The `constructor` tactic applies a constructor of the
+type appearing in the current goal.
+
+For a conjunction `P ∧ Q`, it creates two subgoals:
+one for `P` and another for `Q`.
+-/
+TacticDoc constructor
